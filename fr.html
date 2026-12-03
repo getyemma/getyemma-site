@@ -460,6 +460,23 @@ footer{margin-top:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+// Taal van de bezoeker (3-12): eerst wat hij zelf koos, dan de talen van de browser, anders het land volgens de tijdzone.
+(function () { try {
+  if (/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i.test(navigator.userAgent)) return;
+  var F = { nl: 'index.html', fr: 'fr.html', es: 'es.html', en: 'en.html' }, A = { ca: 'es', gl: 'es', eu: 'es' };
+  var Z = { 'Europe/Amsterdam': 'nl', 'Europe/Brussels': 'nl', 'Europe/Paris': 'fr', 'Europe/Luxembourg': 'fr', 'Europe/Monaco': 'fr', 'Africa/Casablanca': 'fr', 'Africa/Algiers': 'fr', 'Africa/Tunis': 'fr', 'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es', 'Europe/Andorra': 'es' };
+  var cur = document.documentElement.lang, want = null;
+  try { want = localStorage.getItem('yemma-lang'); } catch (e) {}
+  if (!F[want]) {
+    want = null;
+    var L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < L.length && !want; i++) { var c = String(L[i]).slice(0, 2).toLowerCase(); c = A[c] || c; if (F[c]) want = c; }
+    if (!want) { var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} want = Z[tz] || 'en'; }
+  }
+  if (want !== cur) location.replace(F[want] + location.search + location.hash);
+} catch (e) {} })();
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap nav">
@@ -836,33 +853,48 @@ footer{margin-top:0}
 <div class="page" id="p-privacy">
   <section><div class="wrap doc">
     <h1>Confidentialité</h1>
-    <p>Version 1.2 · décembre 2026. Yemma est proposé par ASSK B.V., Tilburg, KvK 42029210. Des questions ? Écris à <a href="mailto:privacy@getyemma.com">privacy@getyemma.com</a>.</p>
+    <p>Version 2.0 · décembre 2026. Yemma est proposé par ASSK B.V., Tilburg, KvK 42029210. Des questions ? Écrivez à <a href="mailto:privacy@getyemma.com">privacy@getyemma.com</a>.</p>
     <h2>En bref</h2>
-    <ul><li>Yemma est fait pour les enfants et les familles. Nous collectons le moins possible et ne vendons jamais de données.</li>
-    <li>Pour un enfant, nous gardons seulement un prénom ou surnom, une tranche d'âge et la progression.</li>
-    <li>L'adresse e-mail du parent sert uniquement à se connecter, sauvegarder la progression et gérer l'abonnement. Jamais pour de la publicité. Sans adresse e-mail, la progression reste liée à cet appareil.</li>
-    <li>Le paiement passe par l'App Store ou Google Play. Nous ne voyons aucune donnée de paiement.</li>
-    <li>Les enfants de moins de 16 ans utilisent Yemma avec l'accord d'un parent.</li></ul>
-    <h2>Ce que nous gardons et pourquoi</h2>
-    <ul><li><b>Prénom ou surnom :</b> pour s'adresser personnellement à ton enfant et pour le classement (accord du parent).</li>
-    <li><b>Tranche d'âge</b> (pas de date de naissance) : pour adapter les leçons et les horaires (accord du parent).</li>
-    <li><b>Ville</b> (seulement une ville dans une liste) : le point de départ du voyage vers le Maroc dans l'appli (accord du parent).</li>
-    <li><b>Réglages :</b> l'avatar choisi, l'heure du rappel quotidien, le fuseau horaire de l'appareil et la participation ou non de ton enfant au classement. Ainsi l'appli fonctionne comme vous l'avez réglée (contrat).</li>
-    <li><b>Code d'invitation :</b> si tu invites des amis, nous conservons votre code et qui l'a saisi. Le partage passe par un parent, sans carnet d'adresses (accord du parent).</li>
-    <li><b>Progression :</b> quelles leçons ont été faites et quels mots étaient justes ou faux, pour que l'appli fonctionne (contrat).</li>
-    <li><b>Adresse e-mail du parent :</b> connexion, sauvegarde de la progression, abonnement et liste d'attente (contrat ou accord).</li>
-    <li><b>Enregistrements</b> lors de la répétition : ils restent sur l'appareil et ne nous sont pas envoyés. Un parent peut les réécouter dans le bilan de la semaine, désactiver la conservation ou les effacer. Ils sont effacés automatiquement après 28 jours.</li>
-    <li><b>Données d'utilisation et d'erreurs :</b> uniquement dans notre propre base de données, pour améliorer l'appli et corriger les erreurs (intérêt légitime).</li></ul>
+    <ul><li>Yemma est conçu pour les enfants et les familles. Nous collectons le moins possible et ne vendons jamais de données.</li>
+    <li>D'un enfant, nous conservons un prénom ou un surnom, une tranche d'âge, une ville choisie dans une liste, quelques réglages et la progression. Pas de nom de famille, pas de date de naissance, pas d'adresse, pas de photo et pas de localisation.</li>
+    <li>Pas de publicité, pas de logiciel de pistage d'autres entreprises et pas de chat.</li>
+    <li>Les enfants de moins de 16 ans utilisent Yemma avec l'accord d'un parent.</li>
+    <li>Vous pouvez tout effacer vous-même dans l'appli à tout moment.</li></ul>
+    <h2>Ce que nous conservons et pourquoi</h2>
+    <ul><li><b>Profil :</b> prénom ou surnom, tranche d'âge (pas de date de naissance), ville (uniquement une ville choisie dans une liste), l'avatar choisi et la langue. Ainsi l'appli est adaptée à votre enfant et le voyage commence dans votre propre ville.</li>
+    <li><b>Réglages :</b> objectif quotidien, heure du rappel quotidien, fuseau horaire de l'appareil, son et participation ou non au classement. Ainsi l'appli fonctionne comme vous l'avez réglée.</li>
+    <li><b>Progression :</b> les leçons faites, les réponses justes ou fausses, les points, la série et les pièces. L'appli sait ainsi ce qu'il faut réviser.</li>
+    <li><b>Compte :</b> un numéro de compte aléatoire et, si vous le souhaitez, l'adresse e-mail du parent. Elle sert à se connecter et à retrouver la progression sur un autre appareil. Sans adresse e-mail, la progression reste liée à l'appareil.</li>
+    <li><b>Abonnement :</b> quel abonnement est actif et jusqu'à quand. Le paiement passe par l'App Store ou Google Play ; nous ne voyons aucune donnée de paiement.</li>
+    <li><b>Classement :</b> si vous y participez, le prénom, l'avatar et les points de la semaine sont visibles par les autres joueurs du même groupe (trente au maximum). Pour les enfants de moins de 13 ans, le classement est désactivé jusqu'à ce qu'un parent l'active ; on peut toujours le désactiver dans le profil.</li>
+    <li><b>Quiz en famille et invitations :</b> dans le quiz en famille sur plusieurs écrans, seules les personnes qui ont votre code de salle voient le prénom, l'avatar et le score des autres ; la salle n'est pas conservée. Si vous invitez quelqu'un, nous conservons votre code et le compte qui l'a saisi.</li>
+    <li><b>Messages que vous nous envoyez :</b> une erreur signalée, une demande d'aide ou un e-mail, avec l'adresse de contact que vous indiquez vous-même. Nous pouvons ainsi corriger l'erreur et vous répondre.</li>
+    <li><b>Données d'utilisation et d'erreur :</b> par exemple qu'une leçon est terminée, la version de l'appli et des rapports d'erreur techniques. Sans nom ni adresse e-mail, uniquement dans notre propre base de données, pour améliorer l'appli. Jamais pour de la publicité.</li></ul>
+    <p>Nous n'utilisons des données que si c'est nécessaire pour faire fonctionner Yemma, si un parent a donné son accord (le profil d'un enfant, le classement, les invitations), ou pour améliorer l'appli et répondre aux questions.</p>
+    <h2>Ce qui reste sur l'appareil</h2>
+    <ul><li><b>Les enregistrements</b> faits en répétant les mots : ils restent sur l'appareil et ne sont envoyés ni à nous ni à d'autres. Un parent peut les réécouter dans le bilan de la semaine, désactiver leur conservation ou les effacer. Ils sont effacés automatiquement après 28 jours.</li>
+    <li><b>Les rappels</b> sont programmés sur l'appareil lui-même. Le micro et les notifications ne fonctionnent que si vous les autorisez sur l'appareil.</li></ul>
+    <h2>Enfants</h2>
+    <p>Pour un enfant de moins de 16 ans, un parent ou un tuteur crée le profil et donne son accord dans l'appli. Les achats, les réglages pour les parents, les invitations et l'effacement des données sont protégés par un verrou parental. Un parent peut retirer son accord à tout moment en effaçant le profil ou en nous écrivant.</p>
     <h2>Ce que nous ne faisons pas</h2>
-    <ul><li>Pas de publicité et pas de pistage par d'autres entreprises.</li><li>Les enfants ne peuvent pas discuter avec des inconnus. Le classement affiche seulement un prénom et un avatar. Pour les enfants de moins de 13 ans, le classement est désactivé jusqu'à ce qu'un parent l'active ; on peut toujours le désactiver dans le profil.</li><li>Dans le quiz en famille sur plusieurs écrans, seules les personnes qui ont votre code de salle voient le prénom, l'avatar et le score des autres. La salle n'est pas conservée.</li><li>Nous ne vendons ni ne partageons de données à des fins de marketing.</li></ul>
+    <ul><li>Pas de publicité, même dans la version gratuite.</li>
+    <li>Pas de logiciel de pistage d'autres entreprises et pas de profils publicitaires.</li>
+    <li>Pas de chat et pas de texte libre visible par d'autres joueurs.</li>
+    <li>Nous ne vendons ni ne partageons de données à des fins de marketing.</li></ul>
     <h2>Qui nous aide</h2>
-    <p>Supabase (stockage et connexion), RevenueCat (abonnements), Apple et Google (paiement). Les rappels sont programmés sur l'appareil lui-même. Nous concluons avec eux des contrats de sous-traitance.</p>
+    <p>Supabase (stockage et connexion, sur des serveurs à Francfort), RevenueCat (suivi de l'abonnement actif ; ne reçoit ni nom ni progression), Apple et Google (la boutique d'applis et le paiement) et GitHub (ce site). Nous avons des accords de protection des données avec les entreprises qui travaillent pour nous. Certaines sont américaines ; les données ne quittent l'Europe qu'avec les garanties exigées par les règles européennes de protection des données.</p>
+    <h2>Ce site web</h2>
+    <p>Aucun cookie publicitaire ou de suivi. Seul votre choix de langue est mémorisé sur votre propre appareil. Les polices viennent de Google Fonts ; Google voit alors votre adresse IP.</p>
     <h2>Combien de temps</h2>
-    <p>Tant que le compte existe. Si tu effaces tout dans l'appli ou si tu nous demandes de supprimer, nous supprimons les données.</p>
-    <h2>Tes droits</h2>
-    <p>Tu peux consulter, corriger ou supprimer tes données, et retirer ton accord. Dans l'appli : Profil → Pour les parents → Tout effacer et recommencer. Ou via <a href="#account-wissen">cette page</a>. Une réclamation peut être déposée auprès de l'Autoriteit Persoonsgegevens (l'autorité néerlandaise de protection des données).</p>
+    <p>Tant que le compte existe. Si vous effacez tout dans l'appli, le profil, la progression et le compte disparaissent immédiatement de notre base de données, et des sauvegardes dans les 30 jours. Nous conservons ensuite les rapports d'erreur et les demandes d'aide, sans lien avec le compte, tant qu'ils sont utiles pour améliorer l'appli ; sur demande, nous les effaçons aussi. Les e-mails sont conservés deux ans au maximum.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez consulter vos données (ou celles de votre enfant), les faire rectifier ou effacer, en recevoir une copie, vous opposer à leur utilisation et retirer votre accord. Dans l'appli : Profil → Pour les parents → Tout effacer et recommencer. Ou via <a href="#account-wissen">cette page</a> ou par e-mail à <a href="mailto:privacy@getyemma.com">privacy@getyemma.com</a> ; vous recevrez une réponse dans un délai d'un mois. Pas satisfait ? Vous pouvez introduire une réclamation auprès de l'autorité néerlandaise de protection des données (Autoriteit Persoonsgegevens) ou de l'autorité de votre pays, comme la CNIL en France.</p>
     <h2>Sécurité</h2>
-    <p>Chaque utilisateur ne voit que ses propres données, les connexions sont chiffrées, et paiements et réglages sont protégés par un verrou parental.</p>
+    <p>Chaque utilisateur n'a accès qu'à ses propres données, les connexions sont chiffrées, et pour les profils d'enfants le paiement et les réglages sont protégés par un verrou parental.</p>
+    <h2>Modifications</h2>
+    <p>Si Yemma évolue, nous adaptons ce texte. Nous annonçons toute modification importante dans l'appli ou sur ce site.</p>
+    <h2>Coordonnées de l'entreprise</h2>
+    <p>ASSK B.V. · Willy den Oudenstraat 14, Tilburg, Pays-Bas · KvK (Chambre de commerce) 42029210 · <a href="mailto:privacy@getyemma.com">privacy@getyemma.com</a>. ASSK B.V. est responsable des données utilisées par Yemma.</p>
   </div></section>
 </div>
 
@@ -870,15 +902,33 @@ footer{margin-top:0}
 <div class="page" id="p-voorwaarden">
   <section><div class="wrap doc">
     <h1>Conditions</h1>
-    <p>Version 1.1 · décembre 2026. Yemma est proposé par ASSK B.V., Tilburg, KvK 42029210.</p>
+    <p>Version 2.0 · décembre 2026. Yemma est proposé par ASSK B.V., Tilburg, KvK 42029210.</p>
     <h2>Abonnements</h2>
-    <p>Yemma Solo, Duo et Famille sont des abonnements mensuels ou annuels. Avec un abonnement annuel, les 7 premiers jours sont gratuits et tu reçois un rappel le 5e jour. Tu paies et résilies via l'App Store ou Google Play. Résiliation possible à tout moment, jusqu'à 24 heures avant le prochain paiement ; sinon l'abonnement est renouvelé automatiquement. Pour les remboursements, les règles d'Apple ou de Google s'appliquent.</p>
+    <ul><li>Yemma Solo (1 profil), Duo (2 profils) et Famille (jusqu'à 6 profils) sont des abonnements au mois ou à l'année. La première étape est gratuite. Le prix est affiché dans l'appli avant l'achat.</li>
+    <li>Avec un abonnement annuel, les 7 premiers jours sont gratuits, et le 5e jour vous recevez un rappel.</li>
+    <li>L'abonnement se renouvelle automatiquement pour la même durée, sauf si vous résiliez au plus tard 24 heures avant la fin.</li>
+    <li>Vous payez via l'App Store ou Google Play et vous y résiliez aussi. Vous pouvez résilier à tout moment ; vous gardez l'accès jusqu'à la fin de la période payée. Supprimer l'appli ne vaut pas résiliation.</li>
+    <li>Si le prix d'un abonnement en cours change, vous en êtes informé à l'avance et pouvez résilier avant l'entrée en vigueur du nouveau prix.</li></ul>
+    <h2>Remboursement</h2>
+    <p>Dans l'Union européenne, vous pouvez en règle générale annuler un achat dans les 14 jours. Comme vous achetez auprès d'Apple ou de Google, c'est à eux que vous demandez le remboursement. Si vous n'y parvenez pas, écrivez-nous et nous vous aiderons.</p>
     <h2>Utilisation par les enfants</h2>
-    <p>Un parent ou tuteur crée le compte pour un enfant et est responsable des achats. Si tu as 16 ans ou plus, tu peux créer ton compte toi-même. Les achats pour les enfants sont protégés par un verrou parental.</p>
+    <p>Un parent ou un tuteur crée le profil pour un enfant et est responsable des achats. Si vous avez 16 ans ou plus, vous pouvez créer votre compte vous-même. Les achats pour les enfants sont protégés par un verrou parental.</p>
+    <h2>Utilisation de Yemma</h2>
+    <p>Yemma est destiné à un usage personnel, pour vous et votre famille. Les leçons, les enregistrements, les images et l'appli elle-même restent à nous ; il est interdit de les copier ou de les diffuser. Les pièces, dattes, tampons et tenues font partie du jeu et ne peuvent pas être échangés contre de l'argent. Nous pouvons modifier un nom blessant et, en cas d'abus grave, fermer un compte.</p>
     <h2>Le contenu</h2>
-    <p>Nous faisons de notre mieux pour bien traduire et bien prononcer. Tu vois une erreur ? Signale-la avec le petit drapeau dans l'appli. La darija varie selon les régions et les familles ; un mot peut donc sonner autrement chez vous.</p>
-    <h2>Responsabilité et droit applicable</h2>
-    <p>Nous ne sommes pas responsables des dommages indirects liés à l'utilisation de Yemma, dans la mesure permise par la loi. Ces conditions sont régies par le droit néerlandais. Contact : <a href="mailto:info@getyemma.com">info@getyemma.com</a>.</p>
+    <p>Nous faisons de notre mieux pour tout traduire et prononcer correctement. Vous voyez une erreur ? Signalez-la avec le petit drapeau dans l'appli. La darija varie selon les régions et les familles ; un mot peut donc se dire autrement chez vous. Yemma aide à apprendre une langue, mais nous ne pouvons pas promettre un résultat précis.</p>
+    <h2>Évolutions et pannes</h2>
+    <p>Nous améliorons Yemma en continu ; les leçons et les fonctions peuvent donc changer. L'appli peut être brièvement indisponible à cause d'une maintenance ou d'une panne. Si nous arrêtons Yemma, nous vous prévenons à l'avance et nous indemnisons la partie de votre abonnement que vous ne pouvez plus utiliser.</p>
+    <h2>Si quelque chose ne va pas</h2>
+    <p>Si Yemma ne fonctionne pas comme vous pouvez l'attendre, dites-le-nous ; nous corrigerons. Si vous subissez un dommage à cause d'une erreur de notre part, nous indemnisons le dommage direct à hauteur du montant que vous avez payé pour Yemma au cours de l'année écoulée. Cette limite ne s'applique pas en cas de faute intentionnelle ou de négligence grave, et vos droits légaux de consommateur restent toujours applicables.</p>
+    <h2>Arrêter et effacer</h2>
+    <p>Vous pouvez toujours arrêter et tout effacer : dans l'appli via Profil → Pour les parents → Tout effacer et recommencer, ou via <a href="#account-wissen">cette page</a>. L'abonnement se résilie séparément dans l'App Store ou sur Google Play.</p>
+    <h2>Apple et Google</h2>
+    <p>Ces conditions s'appliquent entre vous et ASSK B.V. Apple et Google n'y sont pas parties et ne sont pas responsables de Yemma ni de l'assistance ; pour cela, adressez-vous à nous. Pour la version de l'App Store, la licence standard d'Apple pour les applications s'applique en complément.</p>
+    <h2>Modifications, réclamations et droit applicable</h2>
+    <p>Si nous modifions ces conditions sur un point important, nous l'annonçons au moins 30 jours à l'avance dans l'appli, par e-mail ou sur ce site. Une réclamation ? Écrivez à <a href="mailto:info@getyemma.com">info@getyemma.com</a> ; vous recevrez une réponse dans les 14 jours. Ces conditions sont régies par le droit néerlandais ; si vous habitez dans un autre pays de l'Union européenne, vous conservez la protection des règles de votre pays.</p>
+    <h2>Coordonnées de l'entreprise</h2>
+    <p>ASSK B.V. · Willy den Oudenstraat 14, Tilburg, Pays-Bas · KvK (Chambre de commerce) 42029210 · <a href="mailto:info@getyemma.com">info@getyemma.com</a></p>
   </div></section>
 </div>
 
@@ -929,7 +979,7 @@ var CONFIG = { supabaseUrl: '', anonKey: '', site: 'https://getyemma.com' };
     renderWaitlists();
   }
   document.addEventListener('click', function (e) { document.querySelectorAll('.lsel[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
-  document.querySelectorAll('.lsw a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.href = a.getAttribute('data-f') + location.hash; }); });
+  document.querySelectorAll('.lsw a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var f = a.getAttribute('data-f'); store.set('yemma-lang', f === 'index.html' ? 'nl' : f.slice(0, 2)); location.href = f + location.hash; }); });
   window.addEventListener('hashchange', show);
   function onScroll() { document.body.classList.toggle('scrolled', window.scrollY > 420); }
   window.addEventListener('scroll', onScroll, { passive: true });
